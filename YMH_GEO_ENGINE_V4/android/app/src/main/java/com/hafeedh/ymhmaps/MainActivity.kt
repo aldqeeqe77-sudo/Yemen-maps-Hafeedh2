@@ -117,12 +117,12 @@ class MainActivity : AppCompatActivity() {
             @Suppress("DEPRECATION")
             super.onBackPressed()
         }
+    }
 
-        override fun onDestroy() {
-            importExecutor.shutdown()
-            if (this::webView.isInitialized) webView.destroy()
-            super.onDestroy()
-        }
+    override fun onDestroy() {
+        importExecutor.shutdown()
+        if (this::webView.isInitialized) webView.destroy()
+        super.onDestroy()
     }
 
     override fun onRequestPermissionsResult(
