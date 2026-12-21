@@ -1,0 +1,26 @@
+# Engine status — V3 development snapshot (2026-12-22)
+
+## Implemented in this snapshot
+- Python MBTiles inspection/verification and Raster/Vector XYZ export.
+- XYZ auditing, SHA-256 manifest and ZIP integrity helper.
+- Browser-side MVT protobuf parser and basic Canvas renderer, with Leaflet GridLayer integration for PBF XYZ URLs.
+- Android Kotlin SQLite bridge source for direct MBTiles tile reads in a WebView host, including flat and normalized schemas.
+- Android Studio project shell with Activity, WebView, SAF import, location permissions and native bridge registration.
+- Top toolbar and left-center +/- map zoom controls added to the HTML application.
+
+## Verified here
+- 5 Python unit tests pass.
+- JavaScript MVT parser test passes for a synthetic point and line geometry.
+- `node --check` passes for both engine modules.
+- 10 inline script blocks extracted from app/index.html pass `node --check`.
+- Required toolbar and zoom element IDs each occur exactly once.
+- ZIP integrity is checked after archive creation.
+
+## Not verified / not complete
+- Kotlin compilation and Android runtime integration not performed.
+- No real MBTiles dataset tested in this build; synthetic SQLite fixtures only.
+- MVT renderer does not implement full Shortbread styles or MapLibre behavior.
+- GeoTIFF/BigTIFF, SHP family and RMAP readers absent.
+- No actual Yemen imagery or DEM tiles included.
+- CDN dependencies remain in the legacy HTML.
+- No offline airplane-mode test and no physical Android device test.
