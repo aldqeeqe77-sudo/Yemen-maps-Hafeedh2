@@ -71,7 +71,7 @@ jobs:
           cp YMH_GEO_ENGINE_V4/android/app/build/outputs/apk/debug/app-debug.apk \
             "$stage/YMH_GEO_ENGINE_V4/android/app-debug.apk"
           cd "$stage"
-          zip -qr "${RUNNER_TEMP}/YemenMapsHafeedh-Android-v4.1.0.zip" \
+          zip -qr "${RUNNER_TEMP}/YemenMapsHafeedh-Android-v4.1.1.zip" \
             YMH_GEO_ENGINE_V4 \
             -x '*/build/*' '*/.gradle/*' '*/__pycache__/*' \
                '*/YMH_GEO_ENGINE_V4.zip' \
@@ -80,10 +80,10 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: yemen-maps-hafeedh-android-v4.1.0
+          name: yemen-maps-hafeedh-android-v4.1.1
           path: |
             YMH_GEO_ENGINE_V4/android/app/build/outputs/apk/debug/app-debug.apk
-            ${{ runner.temp }}/YemenMapsHafeedh-Android-v4.1.0.zip
+            ${{ runner.temp }}/YemenMapsHafeedh-Android-v4.1.1.zip
           if-no-files-found: error
           retention-days: 30
 
@@ -91,13 +91,13 @@ jobs:
         if: github.event_name == 'push' || inputs.publish_release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: android-v4.1.0
-          name: Yemen Maps Hafeedh Android v4.1.0
+          tag_name: android-v4.1.1
+          name: Yemen Maps Hafeedh Android v4.1.1
           body: |
             Arabic RTL offline-first Android map application.
 
             Download the APK for installation, or the ZIP for the complete Android project, Kotlin source, Gradle wrapper, and the same APK.
           files: |
             YMH_GEO_ENGINE_V4/android/app/build/outputs/apk/debug/app-debug.apk
-            ${{ runner.temp }}/YemenMapsHafeedh-Android-v4.1.0.zip
+            ${{ runner.temp }}/YemenMapsHafeedh-Android-v4.1.1.zip
           make_latest: true
