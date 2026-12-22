@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0F1B2D">
-    <title>نظام خرائط المدفعية المتكامل — ترتيب YEEMEN MAPS HAFEEDH الميداني (KML • Esri AQX • ATAK • AlpineQuest • Apple Maps)</title>
+    <title>خريطة اليمن المدنيّة — YEMEN MAPS HAFEEDH (KML • Esri AQX • ATAK • خرائط أوفلاين)</title>
 
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
     <script src="vendor/leaflet/leaflet.js"></script>
@@ -1474,8 +1474,8 @@
     <div class="login-modal" id="loginModal">
         <div class="login-content">
             <div class="login-header">
-                <h2>نظام خرائط المدفعية المتكامل — YEMEN MAPS HAFEEDH</h2>
-                <p>النسخة العربية المطوّرة — ترتيب AlpineQuest الميداني للقوانين العسكرية، KML، Esri AQX، ATAK (51 خريطة)، و100 وظيفة والأنظمة الـ 19 + GPS دقيق + قاعدة بيانات أوفلاين</p>
+                <h2>خريطة اليمن المدنيّة — YEMEN MAPS HAFEEDH</h2>
+                <p>تطبيق عربي للخرائط والملاحة والنقاط والمسارات، يدعم KML وAQX وMBTiles وعرض الخرائط دون اتصال.</p>
                 <div class="login-badge-strip">
                     <span class="login-chip">GPS دقيق</span>
                     <span class="login-chip">ترتيب AlpineQuest</span>
@@ -7351,6 +7351,7 @@
 </div>
 <div id="ymhMapTools" dir="rtl" aria-label="أدوات الخريطة">
  <button type="button" id="ymhUndo" title="تراجع عن آخر تعديل محفوظ" aria-label="تراجع" disabled>↶</button>
+ <button type="button" id="ymhSave" title="حفظ حالة الخريطة والنقاط والمسارات" aria-label="حفظ"><i class="fas fa-floppy-disk" aria-hidden="true"></i></button>
  <button type="button" id="ymhAssistantToggle" title="استعلام محلي عن الخريطة" aria-label="اسأل الخريطة">؟</button>
 </div>
 <section id="ymhAssistant" dir="rtl" aria-label="مساعد الخريطة" hidden>
@@ -7466,6 +7467,21 @@
      updateUndoButton();
    }catch(error){console.error('تعذر حفظ خطوة التراجع',error);}
  };
+ const saveButton=byId('ymhSave');
+ saveButton?.addEventListener('click',async()=>{
+   if(typeof persistFullAppStateToPhoneDB!=='function')return;
+   saveButton.disabled=true;
+   try{
+     await persistFullAppStateToPhoneDB();
+     window.YMHMarkUndoBaseline?.(false);
+     showNotification('تم حفظ الخريطة والنقاط والمسارات والإعدادات', 'success');
+   }catch(error){
+     console.error('Save failed',error);
+     showNotification('تعذر حفظ الحالة على الهاتف: '+error.message,'error');
+   }finally{
+     saveButton.disabled=false;
+   }
+ });
  undoButton?.addEventListener('click',async()=>{
    if(!undoHistory.length)return;
    const snapshot=undoHistory.pop();
@@ -7483,6 +7499,16 @@
    }finally{
      window.YMHRestoringUndo=false;
      updateUndoButton();
+   }
+ });
+ document.addEventListener('keydown',event=>{
+   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='s'){
+     event.preventDefault();
+     saveButton?.click();
+   }
+   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'){
+     event.preventDefault();
+     undoButton?.click();
    }
  });
 

@@ -7,6 +7,7 @@
 - `python -m unittest discover -s tests -v`: 5/5 PASS.
 - `node tests/test_shortbread.js`: PASS (قراءة طبقة MVT واستخراج نقطة ومسار).
 - `node tests/test_local_map_assistant.js`: PASS.
+- `node tests/test_civilian_ui.js`: PASS.
 - `node --check engine/shortbread-gridlayer.js`: PASS.
 - `node --check engine/mbtiles-android-layer.js`: PASS.
 - `node --check` لوحدتي Android `map-assets.js` و`local-map-assistant.js`: PASS.

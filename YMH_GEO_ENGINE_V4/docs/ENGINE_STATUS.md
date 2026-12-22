@@ -10,6 +10,7 @@
 - Bundled 41 civilian SVG POI icons, 8 WAV alert assets, and OSM/USGS map definitions for the Android asset engine.
 - Added a local Arabic map-query assistant for saved annotations and nearby vector-tile attributes; raster-only content is explicitly not searchable by labels.
 - Added bounded Undo history for serialized app-state changes and a launcher icon from the supplied compass image.
+- Added a dedicated Save control, Ctrl/Cmd+S, and Ctrl/Cmd+Z shortcuts in the Arabic Android UI.
 - Android MBTiles imports are schema-checked, stored privately, listed after restart, and selected as an offline base layer.
 - Top toolbar and left-center +/- map zoom controls added to the HTML application.
 
