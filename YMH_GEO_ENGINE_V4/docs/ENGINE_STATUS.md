@@ -7,6 +7,7 @@
 - Android Kotlin SQLite bridge source for direct MBTiles tile reads in a WebView host, including flat and normalized schemas.
 - Android Studio project shell with Activity, WebView, SAF import, location permissions and native bridge registration.
 - Local SVG POI icon registry added for the native map asset engine. The China coordinate-offset dataset is intentionally not enabled because it is regional and does not apply to Yemen.
+- Bundled 41 civilian SVG POI icons, 8 WAV alert assets, and OSM/USGS map definitions for the Android asset engine.
 - Top toolbar and left-center +/- map zoom controls added to the HTML application.
 
 ## Verified here

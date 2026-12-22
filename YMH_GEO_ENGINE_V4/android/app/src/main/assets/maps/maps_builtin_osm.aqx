@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<aqx version="12" revision="4">
+
+	<name>OpenStreetMap Maps</name>
+	<description>© OpenStreetMap contributors (CC-BY-SA)</description>
+
+	<source id="OSMOMSROADS" type="roads">
+		<name>Open Roads Map</name>
+		<data-source><![CDATA[http://korona.geog.uni-heidelberg.de]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-location>5.90,44.80,12</preview-location>
+		<zoom-levels z="1-9">
+<update-delay>1Y</update-delay>
+			<referer><![CDATA[https://korona.geog.uni-heidelberg.de/]]></referer>
+			<server><![CDATA[{$http}://xyz.psyberia.org/OMSC/{$z}/{$x}/{$y}.png]]></server>
+		</zoom-levels>
+		<zoom-levels z="10-16">
+<update-delay>3M</update-delay>
+			<referer><![CDATA[https://korona.geog.uni-heidelberg.de/]]></referer>
+			<server><![CDATA[{$http}://ptc.psyberia.org/OMSC/?p={$ptc}]]></server>
+		</zoom-levels>
+		<zoom-levels z="17-18">
+<update-delay>1M</update-delay>
+			<max-threads>1</max-threads>
+			<key-url><![CDATA[https://www.openstreetmap.org/key]]></key-url>
+			<referer><![CDATA[https://www.openstreetmap.org/]]></referer>
+			<server><![CDATA[{$http}://tile.openstreetmap.org/{$z}/{$x}/{$y}.png]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMOTM" type="topo">
+		<name>Open Topo Map</name>
+		<data-source><![CDATA[https://www.opentopomap.org]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-location>5.90,44.80,12</preview-location>
+		<zoom-levels z="1-16">
+<update-delay>3M</update-delay>
+			<referer><![CDATA[https://opentopomap.org/]]></referer>
+			<server><![CDATA[{$http}://ptc.psyberia.org/OTMC/?p={$ptc}]]></server>
+		</zoom-levels>
+		<zoom-levels z="17">
+<update-delay>3M</update-delay>
+			<max-threads>1</max-threads>
+			<referer><![CDATA[https://opentopomap.org]]></referer>
+			<server><![CDATA[https://a.tile.opentopomap.org/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[https://b.tile.opentopomap.org/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[https://c.tile.opentopomap.org/{$z}/{$x}/{$y}.png]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMMPN" type="roads">
+		<name>Standard Carto</name>
+		<data-source><![CDATA[https://www.openstreetmap.org]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-location>5.90,44.80,12</preview-location>
+		<zoom-levels z="1-19">
+<update-delay>1M</update-delay>
+			<max-threads>1</max-threads>
+			<key-url><![CDATA[https://www.openstreetmap.org/key]]></key-url>
+			<referer><![CDATA[https://www.openstreetmap.org/]]></referer>
+			<server><![CDATA[{$http}://tile.openstreetmap.org/{$z}/{$x}/{$y}.png]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMCYC" type="topo">
+		<name>Cycle/Hike Map</name>
+		<data-source><![CDATA[https://www.openstreetmap.org]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-location>5.90,44.80,12</preview-location>
+		<zoom-levels z="1-17" insecure="true">
+<update-delay>1M</update-delay>
+			<referer><![CDATA[https://www.openstreetmap.org/]]></referer>
+			<server><![CDATA[{$http}://a.tile.opencyclemap.org/cycle/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[{$http}://b.tile.opencyclemap.org/cycle/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[{$http}://c.tile.opencyclemap.org/cycle/{$z}/{$x}/{$y}.png]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMTSP" type="roads">
+		<name>Transport Map</name>
+		<data-source><![CDATA[https://www.openstreetmap.org]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-location>5.90,44.80,12</preview-location>
+		<zoom-levels z="1-18" insecure="true">
+<update-delay>1M</update-delay>
+			<referer><![CDATA[https://www.openstreetmap.org/]]></referer>
+			<server><![CDATA[{$http}://a.tile.thunderforest.com/transport/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[{$http}://b.tile.thunderforest.com/transport/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[{$http}://c.tile.thunderforest.com/transport/{$z}/{$x}/{$y}.png]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMWMHC" type="other" layer="true">
+		<name>Hiking Trails Layer</name>
+		<data-source><![CDATA[https://hiking.waymarkedtrails.org]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-location>5.7,45.2,10</preview-location>
+		<zoom-levels z="1-16">
+<update-delay>3M</update-delay>
+			<referer><![CDATA[https://hiking.waymarkedtrails.org/]]></referer>
+			<server><![CDATA[{$http}://ptc.psyberia.org/OWHC/?p={$ptc}]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMWMCC" type="other"  layer="true">
+		<name>Cycling Paths Layer</name>
+		<data-source><![CDATA[https://hiking.waymarkedtrails.org]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-location>8.64,47.15,10</preview-location>
+		<zoom-levels z="1-16">
+<update-delay>3M</update-delay>
+			<referer><![CDATA[https://cycling.waymarkedtrails.org/]]></referer>
+			<server><![CDATA[{$http}://ptc.psyberia.org/OWCC/?p={$ptc}]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMHOT" type="roads">
+		<name>Humanitarian map</name>
+		<data-source><![CDATA[https://www.openstreetmap.org]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<description><![CDATA[<html>Free, collaborative maps are uniquely valuable to humanitarian work, especially in places where base map data is often scarce, out of date, or rapidly changing. OpenStreetMap is a project to create a free and open map of the entire world, built entirely by volunteers surveying with GPS, digitizing aerial imagery, and collecting and liberating existing public sources of geographic data. The information in OpenStreetMap can fill in the gaps in base map data to assist in responses to disasters and crisis.</html>]]></description>
+		<preview-url>{$srv}preview/OSMHOT.PREVIEW</preview-url>
+		<zoom-levels z="1-19" insecure="true">
+<update-delay>1M</update-delay>
+			<referer><![CDATA[https://www.openstreetmap.org/]]></referer>
+			<server><![CDATA[https://a.tile.openstreetmap.fr/hot/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[https://b.tile.openstreetmap.fr/hot/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[https://c.tile.openstreetmap.fr/hot/{$z}/{$x}/{$y}.png]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMFR" type="roads">
+		<name>OSM France</name>
+		<data-source><![CDATA[https://tile.openstreetmap.fr]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-url>{$srv}preview/OSMFR.PREVIEW</preview-url>
+		<zoom-levels z="1-19" insecure="true">
+<update-delay>1M</update-delay>
+			<referer><![CDATA[https://tile.openstreetmap.fr/]]></referer>
+			<server><![CDATA[https://a.tile.openstreetmap.fr/osmfr/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[https://b.tile.openstreetmap.fr/osmfr/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[https://c.tile.openstreetmap.fr/osmfr/{$z}/{$x}/{$y}.png]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMHBMAP" type="roads" deprecated="true">
+		<name>Hike/Bike Map</name>
+		<data-source><![CDATA[https://hikebikemap.org/]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-url>{$srv}preview/OSMHBMAP.PREVIEW</preview-url>
+		<zoom-levels z="1-17">
+<update-delay>3M</update-delay>
+			<ignore-tile-size>13132</ignore-tile-size>
+			<referer><![CDATA[https://opentopomap.org/]]></referer>
+			<server><![CDATA[https://a.tile.opentopomap.org/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[https://b.tile.opentopomap.org/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[https://c.tile.opentopomap.org/{$z}/{$x}/{$y}.png]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMLAND" type="topo" deprecated="true">
+		<name>Landscape Map</name>
+		<data-source><![CDATA[https://www.thunderforest.com]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-url>{$srv}preview/OSMLAND.PREVIEW</preview-url>
+		<zoom-levels z="1-17">
+<update-delay>3M</update-delay>
+			<referer><![CDATA[https://www.openstreetmap.org/]]></referer>
+			<server><![CDATA[https://a.tile.thunderforest.com/landscape/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[https://b.tile.thunderforest.com/landscape/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[https://c.tile.thunderforest.com/landscape/{$z}/{$x}/{$y}.png]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMOUTD" type="topo" deprecated="true">
+		<name>Outdoor Map</name>
+		<data-source><![CDATA[https://www.thunderforest.com]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-url>{$srv}preview/OSMOUTD.PREVIEW</preview-url>
+		<zoom-levels z="1-17">
+<update-delay>3M</update-delay>
+			<referer><![CDATA[https://www.openstreetmap.org/]]></referer>
+			<server><![CDATA[https://a.tile.thunderforest.com/outdoors/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[https://b.tile.thunderforest.com/outdoors/{$z}/{$x}/{$y}.png]]></server>
+			<server><![CDATA[https://c.tile.thunderforest.com/outdoors/{$z}/{$x}/{$y}.png]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMMPQ" type="roads" deprecated="true">
+		<name>MapQuest Open</name>
+		<data-source><![CDATA[https://www.openstreetmap.org]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-url>{$srv}preview/OSMMPQ.PREVIEW</preview-url>
+		<zoom-levels z="1-18">
+<update-delay>3M</update-delay>
+			<referer><![CDATA[https://open.mapquest.com/]]></referer>
+			<server><![CDATA[https://tileproxy.cloud.mapquest.com/tiles/1.0.0/map/{$z}/{$x}/{$y}.png]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMSHD" type="hillshade" layer="true" opacity="50" deprecated="true">
+		<name>Hillshade Layer</name>
+		<data-source><![CDATA[http://korona.geog.uni-heidelberg.de]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-url>{$srv}preview/OSMSHD.PREVIEW</preview-url>
+		<zoom-levels z="1-17">
+<update-delay>6M</update-delay>
+			<referer><![CDATA[https://www.openstreetmap.org/]]></referer>
+			<server><![CDATA[https://tiles.wmflabs.org/hillshading/{$z}/{$x}/{$y}.png]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMOMSCTR" type="contours" layer="true" deprecated="true">
+		<name>Contours Layer</name>
+		<data-source><![CDATA[http://korona.geog.uni-heidelberg.de]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-url>{$srv}preview/OSMOMSCTR.PREVIEW</preview-url>
+		<zoom-levels z="1-17">
+<update-delay>6M</update-delay>
+			<referer><![CDATA[http://korona.geog.uni-heidelberg.de/]]></referer>
+			<server><![CDATA[http://korona.geog.uni-heidelberg.de/tiles/asterc/x={$x}&y={$y}&z={$z}]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMOMSHYB" type="roads" layer="true" deprecated="true">
+		<name>Roads Layer</name>
+		<data-source><![CDATA[http://korona.geog.uni-heidelberg.de]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-url>{$srv}preview/OSMOMSHYB.PREVIEW</preview-url>
+		<zoom-levels z="1-17">
+<update-delay>3M</update-delay>
+			<referer><![CDATA[http://korona.geog.uni-heidelberg.de/]]></referer>
+			<server><![CDATA[http://korona.geog.uni-heidelberg.de/tiles/hybrid/x={$x}&y={$y}&z={$z}]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="OSMOMSAB" type="roads" layer="true" deprecated="true">
+		<name>Admin Boundaries Layer</name>
+		<data-source><![CDATA[http://korona.geog.uni-heidelberg.de]]></data-source>
+		<copyright>OpenStreetMap contributors</copyright>
+		<preview-url>{$srv}preview/OSMOMSAB.PREVIEW</preview-url>
+		<zoom-levels z="1-17">
+<update-delay>3M</update-delay>
+			<referer><![CDATA[http://korona.geog.uni-heidelberg.de]]></referer>
+			<server><![CDATA[http://korona.geog.uni-heidelberg.de/tiles/adminb/x={$x}&y={$y}&z={$z}]]></server>
+		</zoom-levels>
+	</source>
+
+</aqx>

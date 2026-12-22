@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<aqx version="12">
+
+	<name>USGS Maps (USA)</name>
+	<description>© USGS · www.usgs.gov</description>
+
+	<source id="USGSTOPO" type="topo">
+		<name>USGS Topo Map</name>
+		<data-source><![CDATA[https://viewer.nationalmap.gov]]></data-source>
+		<copyright>USGS</copyright>
+		<description><![CDATA[USGS Topo is a tile cache base map service that combines the most current data in The National Map (TNM), and other public-domain data, into a multi-scale topographic reference map. Data themes included are Boundaries, Geographic Names, Transportation, Contours, Hydrography, Land Cover, Shaded Relief, and Bathymetry. This service is designed to provide a seamless view of TNM data in a geographic information system (GIS) accessible format.]]></description>
+		<outline>-123.150297,49.103529 -95.5868856,49.126207 -94.9716512,49.5576917 -89.4123612,48.0464716 -88.401619,48.3321173 -84.5344315,46.6471377 -82.5239334,45.2647982 -82.2053299,43.0182656 -83.0805188,41.8910665 -79.0312076,42.8109708 -79.2207217,43.4503798 -74.6519921,44.9912232 -71.6966699,45.0455853 -69.2980801,47.6035159 -67.8149258,47.4477247 -66.7649314,44.9477903 -67.8196189,43.0513275 -79.4209038,29.7952321 -79.157232,24.4395061 -83.0024468,23.9785815 -82.4751031,25.6735705 -83.8154351,28.5867963 -94.6119162,28.57936 -96.9520041,25.7154394 -99.2042014,26.2290294 -101.8299338,29.2429345 -103.5877463,28.6082992 -106.7847678,31.3298502 -111.1925028,31.2671203 -115.1256083,32.5077485 -117.4957731,32.405776 -120.9015348,33.8593107 -153.8891044,19.9967502 -155.6469169,18.3573047 -161.3048759,21.6499387 -159.9865165,23.0622105 -153.911077,20.110273 -120.9132951,33.8935658 -125.6036833,40.2357829 -125.6256559,48.4349061 -141.4899137,59.247812 -150.102763,58.892031 -154.1731137,55.5042722 -179.0661097,50.7990836 -179.0661097,52.2211589 -166.6054969,54.7961623 -159.310575,57.5352057 -167.9018836,60.0938071 -173.1753211,63.6675171 -169.0664344,65.6780127 -168.8846002,68.7937548 -156.3928035,71.7291997 -140.7427388,69.7905546 -140.764256,60.8670093 -134.9128396,59.9717363 -129.5580644,55.9891436 -129.9058538,54.310896 -133.5221394,54.3301193 -125.4667514,48.4469493 -123.0717318,48.2498088 -123.150297,49.103529 -123.150297,49.103529</outline>
+		<preview-url>{$srv}preview/USGSTOPO.PREVIEW</preview-url>
+		<zoom-levels z="1-16">
+			<update-delay>3M</update-delay>
+			<user-agent>{$application-agent}</user-agent>
+			<referer><![CDATA[https://viewer.nationalmap.gov]]></referer>
+			<server><![CDATA[https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{$z}/{$y}/{$x}]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="USGSSCAN" type="topo">
+		<name>USGS Topo Scan</name>
+		<data-source><![CDATA[https://viewer.nationalmap.gov]]></data-source>
+		<copyright>USGS</copyright>
+		<description><![CDATA[This map presents land cover imagery for the world and detailed topographic maps for the United States. The map includes the National Park Service (NPS) Natural Earth physical map at 1.24km per pixel for the world at small scales, i-cubed eTOPO 1:250,000-scale maps for the contiguous United States at medium scales, and National Geographic TOPO! 1:100,000 and 1:24,000-scale maps (1:250,000 and 1:63,000 in Alaska) for the United States at large scales. The TOPO! maps are seamless, scanned images of United States Geological Survey (USGS) paper topographic maps.]]></description>
+		<outline>-123.150297,49.103529 -95.5868856,49.126207 -94.9716512,49.5576917 -89.4123612,48.0464716 -88.401619,48.3321173 -84.5344315,46.6471377 -82.5239334,45.2647982 -82.2053299,43.0182656 -83.0805188,41.8910665 -79.0312076,42.8109708 -79.2207217,43.4503798 -74.6519921,44.9912232 -71.6966699,45.0455853 -69.2980801,47.6035159 -67.8149258,47.4477247 -66.7649314,44.9477903 -67.8196189,43.0513275 -79.4209038,29.7952321 -79.157232,24.4395061 -83.0024468,23.9785815 -82.4751031,25.6735705 -83.8154351,28.5867963 -94.6119162,28.57936 -96.9520041,25.7154394 -99.2042014,26.2290294 -101.8299338,29.2429345 -103.5877463,28.6082992 -106.7847678,31.3298502 -111.1925028,31.2671203 -115.1256083,32.5077485 -117.4957731,32.405776 -120.9015348,33.8593107 -153.8891044,19.9967502 -155.6469169,18.3573047 -161.3048759,21.6499387 -159.9865165,23.0622105 -153.911077,20.110273 -120.9132951,33.8935658 -125.6036833,40.2357829 -125.6256559,48.4349061 -141.4899137,59.247812 -150.102763,58.892031 -154.1731137,55.5042722 -179.0661097,50.7990836 -179.0661097,52.2211589 -166.6054969,54.7961623 -159.310575,57.5352057 -167.9018836,60.0938071 -173.1753211,63.6675171 -169.0664344,65.6780127 -168.8846002,68.7937548 -156.3928035,71.7291997 -140.7427388,69.7905546 -140.764256,60.8670093 -134.9128396,59.9717363 -129.5580644,55.9891436 -129.9058538,54.310896 -133.5221394,54.3301193 -125.4667514,48.4469493 -123.0717318,48.2498088 -123.150297,49.103529 -123.150297,49.103529</outline>
+		<preview-url>{$srv}preview/USGSSCAN.PREVIEW</preview-url>
+		<zoom-levels z="1-9">
+			<update-delay>3M</update-delay>
+			<user-agent>{$application-agent}</user-agent>
+			<referer><![CDATA[https://viewer.nationalmap.gov]]></referer>
+			<server><![CDATA[https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{$z}/{$y}/{$x}]]></server>
+		</zoom-levels>
+		<zoom-levels z="10-15">
+			<referer><![CDATA[https://services.arcgisonline.com]]></referer>
+			<server><![CDATA[https://services.arcgisonline.com/arcgis/rest/services/USA_Topo_Maps/MapServer/tile/{$z}/{$y}/{$x}]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="USGSIMGTOPO" type="hybrid">
+		<name>USGS Imagery Topo</name>
+		<data-source><![CDATA[https://viewer.nationalmap.gov]]></data-source>
+		<copyright>USGS</copyright>
+		<description><![CDATA[USGS Imagery Topo is a tile cache base map of orthoimagery in The National Map and US Topo vector data visible to the 1:9,028 scale. Orthoimagery data are typically high resolution images that combine the visual attributes of an aerial photograph with the spatial accuracy and reliability of a planimetric map. USGS digital orthoimage resolution may vary from 6 inches to 1 meter. In the former resolution, every pixel in an orthoimage covers a six inch square of the earth's surface, while in the latter resolution, one meter square is represented by each pixel. Blue Marble: Next Generation source is displayed at small to medium scales. However, the majority of the imagery service source is from the National Agriculture Imagery Program (NAIP) for the conterminous United States. The data is 1-meter pixel resolution with "leaf-on". Collection of NAIP imagery is administered by the U.S. Department of Agriculture's Farm Service Agency (FSA). In areas where NAIP data is not available, other imagery may be acquired through partnerships by the USGS. The National Map program is working on acquisition of high resolution orthoimagery (HRO) for Alaska. Most of the new Alaska imagery data will not be available in this service due to license restrictions. The National Map viewer allows free downloads of public domain, 1-meter resolution orthoimagery in JPEG 2000 (jp2) format for the conterminous United States.]]></description>
+		<outline>-123.150297,49.103529 -95.5868856,49.126207 -94.9716512,49.5576917 -89.4123612,48.0464716 -88.401619,48.3321173 -84.5344315,46.6471377 -82.5239334,45.2647982 -82.2053299,43.0182656 -83.0805188,41.8910665 -79.0312076,42.8109708 -79.2207217,43.4503798 -74.6519921,44.9912232 -71.6966699,45.0455853 -69.2980801,47.6035159 -67.8149258,47.4477247 -66.7649314,44.9477903 -67.8196189,43.0513275 -79.4209038,29.7952321 -79.157232,24.4395061 -83.0024468,23.9785815 -82.4751031,25.6735705 -83.8154351,28.5867963 -94.6119162,28.57936 -96.9520041,25.7154394 -99.2042014,26.2290294 -101.8299338,29.2429345 -103.5877463,28.6082992 -106.7847678,31.3298502 -111.1925028,31.2671203 -115.1256083,32.5077485 -117.4957731,32.405776 -120.9015348,33.8593107 -153.8891044,19.9967502 -155.6469169,18.3573047 -161.3048759,21.6499387 -159.9865165,23.0622105 -153.911077,20.110273 -120.9132951,33.8935658 -125.6036833,40.2357829 -125.6256559,48.4349061 -141.4899137,59.247812 -150.102763,58.892031 -154.1731137,55.5042722 -179.0661097,50.7990836 -179.0661097,52.2211589 -166.6054969,54.7961623 -159.310575,57.5352057 -167.9018836,60.0938071 -173.1753211,63.6675171 -169.0664344,65.6780127 -168.8846002,68.7937548 -156.3928035,71.7291997 -140.7427388,69.7905546 -140.764256,60.8670093 -134.9128396,59.9717363 -129.5580644,55.9891436 -129.9058538,54.310896 -133.5221394,54.3301193 -125.4667514,48.4469493 -123.0717318,48.2498088 -123.150297,49.103529 -123.150297,49.103529</outline>
+		<preview-url>{$srv}preview/USGSIMGTOPO.PREVIEW</preview-url>
+		<zoom-levels z="1-16">
+			<update-delay>3M</update-delay>
+			<user-agent>{$application-agent}</user-agent>
+			<referer><![CDATA[https://viewer.nationalmap.gov]]></referer>
+			<server><![CDATA[https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{$z}/{$y}/{$x}]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="USGSIMG" type="satellite">
+		<name>USGS Imagery</name>
+		<data-source><![CDATA[https://viewer.nationalmap.gov]]></data-source>
+		<copyright>USGS</copyright>
+		<description><![CDATA[USGS Imagery Only is a tile cache base map service of orthoimagery in The National Map visible to the 1:9,028 zoom scale. Orthoimagery data are typically high resolution aerial images that combine the visual attributes of an aerial photograph with the spatial accuracy and reliability of a planimetric map. USGS digital orthoimage resolution may vary from 6 inches to 1 meter. In the former resolution, every pixel in an orthoimage covers a six inch square of the earth's surface, while in the latter resolution, one meter square is represented by each pixel. Blue Marble: Next Generation and Landsat imagery data sources are displayed at small to medium scales, however, the majority of the imagery service source is from the National Agriculture Imagery Program (NAIP) for the conterminous United States. The data is 1 meter pixel resolution collected with "leaf-on" conditions. Collection of NAIP imagery is administered by the U.S. Department of Agriculture's Farm Service Agency (FSA). In areas where NAIP data is not available, other imagery may be acquired through partnerships by the USGS. For Alaska, 10-meter resolution SPOT imagery is provided for viewing. The National Map download client allows free downloads of public domain, 1-meter resolution orthoimagery in JPEG 2000 (jp2) format for the conterminous United States. However, the 10-meter Alaska orthoimagery data will not be available for direct download from the National Map due to license restrictions. For additional information on orthoimagery, go to https://nationalmap.gov/ortho.html.]]></description>
+		<outline>-123.150297,49.103529 -95.5868856,49.126207 -94.9716512,49.5576917 -89.4123612,48.0464716 -88.401619,48.3321173 -84.5344315,46.6471377 -82.5239334,45.2647982 -82.2053299,43.0182656 -83.0805188,41.8910665 -79.0312076,42.8109708 -79.2207217,43.4503798 -74.6519921,44.9912232 -71.6966699,45.0455853 -69.2980801,47.6035159 -67.8149258,47.4477247 -66.7649314,44.9477903 -67.8196189,43.0513275 -79.4209038,29.7952321 -79.157232,24.4395061 -83.0024468,23.9785815 -82.4751031,25.6735705 -83.8154351,28.5867963 -94.6119162,28.57936 -96.9520041,25.7154394 -99.2042014,26.2290294 -101.8299338,29.2429345 -103.5877463,28.6082992 -106.7847678,31.3298502 -111.1925028,31.2671203 -115.1256083,32.5077485 -117.4957731,32.405776 -120.9015348,33.8593107 -153.8891044,19.9967502 -155.6469169,18.3573047 -161.3048759,21.6499387 -159.9865165,23.0622105 -153.911077,20.110273 -120.9132951,33.8935658 -125.6036833,40.2357829 -125.6256559,48.4349061 -141.4899137,59.247812 -150.102763,58.892031 -154.1731137,55.5042722 -179.0661097,50.7990836 -179.0661097,52.2211589 -166.6054969,54.7961623 -159.310575,57.5352057 -167.9018836,60.0938071 -173.1753211,63.6675171 -169.0664344,65.6780127 -168.8846002,68.7937548 -156.3928035,71.7291997 -140.7427388,69.7905546 -140.764256,60.8670093 -134.9128396,59.9717363 -129.5580644,55.9891436 -129.9058538,54.310896 -133.5221394,54.3301193 -125.4667514,48.4469493 -123.0717318,48.2498088 -123.150297,49.103529 -123.150297,49.103529</outline>
+		<preview-url>{$srv}preview/USGSIMG.PREVIEW</preview-url>
+		<zoom-levels z="1-16">
+			<update-delay>3M</update-delay>
+			<user-agent>{$application-agent}</user-agent>
+			<referer><![CDATA[https://viewer.nationalmap.gov]]></referer>
+			<server><![CDATA[https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{$z}/{$y}/{$x}]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="USGSRDL" type="roads" layer="true">
+		<name>USGS Roads Layer</name>
+		<data-source><![CDATA[https://viewer.nationalmap.gov]]></data-source>
+		<copyright>USGS</copyright>
+		<description><![CDATA[The USGS Transportation service from The National Map (TNM) is based on TIGER/Line data provided through U.S. Census Bureau and road data from U.S. Forest Service. Some of the TIGER/Line data includes limited corrections done by USGS. Transportation data consists of roads, railroads, trails, airports, and other features associated with the transport of people or commerce. The data include the name or route designator, classification, and location. Transportation data support general mapping and geographic information system technology analysis for applications such as traffic safety, congestion mitigation, disaster planning, and emergency response. The National Map transportation data is commonly combined with other data themes, such as boundaries, elevation, hydrography, and structures, to produce general reference base maps. The National Map download client allows free downloads of public domain transportation data in either Esri File Geodatabase or Shapefile formats. For additional information on the transportation data model, go to http://nationalmap.gov/transport.html.]]></description>
+		<outline>-123.150297,49.103529 -95.5868856,49.126207 -94.9716512,49.5576917 -89.4123612,48.0464716 -88.401619,48.3321173 -84.5344315,46.6471377 -82.5239334,45.2647982 -82.2053299,43.0182656 -83.0805188,41.8910665 -79.0312076,42.8109708 -79.2207217,43.4503798 -74.6519921,44.9912232 -71.6966699,45.0455853 -69.2980801,47.6035159 -67.8149258,47.4477247 -66.7649314,44.9477903 -67.8196189,43.0513275 -79.4209038,29.7952321 -79.157232,24.4395061 -83.0024468,23.9785815 -82.4751031,25.6735705 -83.8154351,28.5867963 -94.6119162,28.57936 -96.9520041,25.7154394 -99.2042014,26.2290294 -101.8299338,29.2429345 -103.5877463,28.6082992 -106.7847678,31.3298502 -111.1925028,31.2671203 -115.1256083,32.5077485 -117.4957731,32.405776 -120.9015348,33.8593107 -153.8891044,19.9967502 -155.6469169,18.3573047 -161.3048759,21.6499387 -159.9865165,23.0622105 -153.911077,20.110273 -120.9132951,33.8935658 -125.6036833,40.2357829 -125.6256559,48.4349061 -141.4899137,59.247812 -150.102763,58.892031 -154.1731137,55.5042722 -179.0661097,50.7990836 -179.0661097,52.2211589 -166.6054969,54.7961623 -159.310575,57.5352057 -167.9018836,60.0938071 -173.1753211,63.6675171 -169.0664344,65.6780127 -168.8846002,68.7937548 -156.3928035,71.7291997 -140.7427388,69.7905546 -140.764256,60.8670093 -134.9128396,59.9717363 -129.5580644,55.9891436 -129.9058538,54.310896 -133.5221394,54.3301193 -125.4667514,48.4469493 -123.0717318,48.2498088 -123.150297,49.103529 -123.150297,49.103529</outline>
+		<preview-url>{$srv}preview/USGSRDL.PREVIEW</preview-url>
+		<zoom-levels z="1-10">
+			<update-delay>3M</update-delay>
+			<user-agent>{$application-agent}</user-agent>
+			<key-url><![CDATA[https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/legend]]></key-url>
+			<bbox-crs-code>EPSG:3857</bbox-crs-code>
+			<referer><![CDATA[https://viewer.nationalmap.gov]]></referer>
+			<server><![CDATA[https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/export?dpi=96&transparent=true&format=png&layers=show:0&bbox={$bbox}&bboxSR=102113&imageSR=102113&size=256,256&f=image]]></server>
+		</zoom-levels>
+		<zoom-levels z="11-14">
+			<update-delay>3M</update-delay>
+			<user-agent>{$application-agent}</user-agent>
+			<key-url><![CDATA[https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/legend]]></key-url>
+			<bbox-crs-code>EPSG:3857</bbox-crs-code>
+			<referer><![CDATA[https://viewer.nationalmap.gov]]></referer>
+			<server><![CDATA[https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/export?dpi=96&transparent=true&format=png&layers=show:0,26&bbox={$bbox}&bboxSR=102113&imageSR=102113&size=256,256&f=image]]></server>
+		</zoom-levels>
+		<zoom-levels z="15-18">
+			<update-delay>3M</update-delay>
+			<user-agent>{$application-agent}</user-agent>
+			<key-url><![CDATA[https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/legend]]></key-url>
+			<bbox-crs-code>EPSG:3857</bbox-crs-code>
+			<referer><![CDATA[https://viewer.nationalmap.gov]]></referer>
+			<server><![CDATA[https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/export?dpi=96&transparent=true&format=png&layers=show:0,13&bbox={$bbox}&bboxSR=102113&imageSR=102113&size=256,256&f=image]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="USGSCTL" type="contours" layer="true">
+		<name>USGS Contours Layer</name>
+		<data-source><![CDATA[https://viewer.nationalmap.gov]]></data-source>
+		<copyright>USGS</copyright>
+		<description><![CDATA[The USGS 3D Elevation Program (3DEP) Bare Earth DEM Dynamic service is based on multi-resolution USGS DEM sources and provides dynamic functions for visualization. These functions include: Hillshade, Aspect Map, Hillshade Stretched, Multi-directional Hillshade, Slope Map, Elevation Tinted Hillshade, Contour. In addition the OGC Web Map Service (WMS) and Web Coverage Service (WCS) interfaces are enabled. Data available in this map service reflects all 3DEP DEM data published as of August 13, 2020.]]></description>
+		<outline>-123.150297,49.103529 -95.5868856,49.126207 -94.9716512,49.5576917 -89.4123612,48.0464716 -88.401619,48.3321173 -84.5344315,46.6471377 -82.5239334,45.2647982 -82.2053299,43.0182656 -83.0805188,41.8910665 -79.0312076,42.8109708 -79.2207217,43.4503798 -74.6519921,44.9912232 -71.6966699,45.0455853 -69.2980801,47.6035159 -67.8149258,47.4477247 -66.7649314,44.9477903 -67.8196189,43.0513275 -79.4209038,29.7952321 -79.157232,24.4395061 -83.0024468,23.9785815 -82.4751031,25.6735705 -83.8154351,28.5867963 -94.6119162,28.57936 -96.9520041,25.7154394 -99.2042014,26.2290294 -101.8299338,29.2429345 -103.5877463,28.6082992 -106.7847678,31.3298502 -111.1925028,31.2671203 -115.1256083,32.5077485 -117.4957731,32.405776 -120.9015348,33.8593107 -153.8891044,19.9967502 -155.6469169,18.3573047 -161.3048759,21.6499387 -159.9865165,23.0622105 -153.911077,20.110273 -120.9132951,33.8935658 -125.6036833,40.2357829 -125.6256559,48.4349061 -141.4899137,59.247812 -150.102763,58.892031 -154.1731137,55.5042722 -179.0661097,50.7990836 -179.0661097,52.2211589 -166.6054969,54.7961623 -159.310575,57.5352057 -167.9018836,60.0938071 -173.1753211,63.6675171 -169.0664344,65.6780127 -168.8846002,68.7937548 -156.3928035,71.7291997 -140.7427388,69.7905546 -140.764256,60.8670093 -134.9128396,59.9717363 -129.5580644,55.9891436 -129.9058538,54.310896 -133.5221394,54.3301193 -125.4667514,48.4469493 -123.0717318,48.2498088 -123.150297,49.103529 -123.150297,49.103529</outline>
+		<preview-url>{$srv}preview/USGSCTL.PREVIEW</preview-url>
+		<zoom-levels z="8-18">
+			<user-agent>{$application-agent}</user-agent>
+			<bbox-crs-code>EPSG:3857</bbox-crs-code>
+			<referer><![CDATA[https://viewer.nationalmap.gov]]></referer>
+			<server><![CDATA[https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=image&bandIds=&renderingRule=%7B%22rasterFunction%22%3A%22Contour%2025%22%7D&bbox={$bbox}&imageSR=102100&bboxSR=102100&size=256%2C256]]></server>
+		</zoom-levels>
+	</source>
+
+	<source id="USGSHYD" type="other" layer="true">
+		<name>USGS Hydro Layer</name>
+		<data-source><![CDATA[https://viewer.nationalmap.gov]]></data-source>
+		<copyright>USGS</copyright>
+		<description><![CDATA[This service is a cached overlay of a cartographic representation of the National Hydrography Dataset (NHD). ​The NHD is a comprehensive set of digital ​geo​spatial data that encodes information about naturally occurring and constructed bodies of surface water​, paths through which water flows​, ​related features​ such as stream gages and dams​​, and additional hydrologic information​. ​It is available nationwide ​in a 1:24,000-scale seamless dataset, referred to as high resolution NHD. The NHD supports many applications, such as making maps, geocoding observations, flow modeling, data maintenance and stewardship. For additional information, go to http://nhd.usgs.gov. Additional datasets are used for small-scale hydrography representation as well​, including medium resolution NHDPlus published by EPA​; USGS Small-Scale hydrography; and bathymetry from ETOPO1 Global Relief, provided by NOAA National Centers for Environmental Information, U.S. Coastal Relief Model.]]></description>
+		<outline>-123.150297,49.103529 -95.5868856,49.126207 -94.9716512,49.5576917 -89.4123612,48.0464716 -88.401619,48.3321173 -84.5344315,46.6471377 -82.5239334,45.2647982 -82.2053299,43.0182656 -83.0805188,41.8910665 -79.0312076,42.8109708 -79.2207217,43.4503798 -74.6519921,44.9912232 -71.6966699,45.0455853 -69.2980801,47.6035159 -67.8149258,47.4477247 -66.7649314,44.9477903 -67.8196189,43.0513275 -79.4209038,29.7952321 -79.157232,24.4395061 -83.0024468,23.9785815 -82.4751031,25.6735705 -83.8154351,28.5867963 -94.6119162,28.57936 -96.9520041,25.7154394 -99.2042014,26.2290294 -101.8299338,29.2429345 -103.5877463,28.6082992 -106.7847678,31.3298502 -111.1925028,31.2671203 -115.1256083,32.5077485 -117.4957731,32.405776 -120.9015348,33.8593107 -153.8891044,19.9967502 -155.6469169,18.3573047 -161.3048759,21.6499387 -159.9865165,23.0622105 -153.911077,20.110273 -120.9132951,33.8935658 -125.6036833,40.2357829 -125.6256559,48.4349061 -141.4899137,59.247812 -150.102763,58.892031 -154.1731137,55.5042722 -179.0661097,50.7990836 -179.0661097,52.2211589 -166.6054969,54.7961623 -159.310575,57.5352057 -167.9018836,60.0938071 -173.1753211,63.6675171 -169.0664344,65.6780127 -168.8846002,68.7937548 -156.3928035,71.7291997 -140.7427388,69.7905546 -140.764256,60.8670093 -134.9128396,59.9717363 -129.5580644,55.9891436 -129.9058538,54.310896 -133.5221394,54.3301193 -125.4667514,48.4469493 -123.0717318,48.2498088 -123.150297,49.103529 -123.150297,49.103529</outline>
+		<preview-url>{$srv}preview/USGSHYD.PREVIEW</preview-url>
+		<zoom-levels z="1-18">
+			<update-delay>3M</update-delay>
+			<user-agent>{$application-agent}</user-agent>
+			<referer><![CDATA[https://viewer.nationalmap.gov]]></referer>
+			<server><![CDATA[https://basemap.nationalmap.gov/arcgis/rest/services/USGSHydroCached/MapServer/tile/{$z}/{$y}/{$x}]]></server>
+		</zoom-levels>
+	</source>
+
+</aqx>
