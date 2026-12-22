@@ -11,8 +11,8 @@ android {
         applicationId = "com.hafeedh.ymhmaps"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "4.0"
+        versionCode = 2
+        versionName = "4.1.0"
     }
 
     buildTypes {

@@ -41,15 +41,49 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Run project tests
+        working-directory: YMH_GEO_ENGINE_V4
+        run: |
+          python -m unittest discover -s tests -v
+          node tests/test_shortbread.js
+          node tests/test_local_map_assistant.js
+          node --check android/app/src/main/assets/js/map-assets.js
+          node --check android/app/src/main/assets/js/local-map-assistant.js
+
+      - name: Generate Gradle wrapper
+        working-directory: YMH_GEO_ENGINE_V4/android
+        run: gradle wrapper --gradle-version 8.9
+
       - name: Build debug APK
         working-directory: YMH_GEO_ENGINE_V4/android
-        run: gradle --no-daemon assembleDebug
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Package complete project and APK
+        run: |
+          set -euo pipefail
+          stage="${RUNNER_TEMP}/ymh-source-bundle"
+          mkdir -p "$stage"
+          unzip -q YMH_GEO_ENGINE_V4.zip -d "$stage"
+          cp -a YMH_GEO_ENGINE_V4/android/gradlew "$stage/YMH_GEO_ENGINE_V4/android/"
+          cp -a YMH_GEO_ENGINE_V4/android/gradle "$stage/YMH_GEO_ENGINE_V4/android/"
+          rm -rf "$stage/YMH_GEO_ENGINE_V4/__pycache__" "$stage/YMH_GEO_ENGINE_V4/tests/__pycache__"
+          rm -f "$stage/YMH_GEO_ENGINE_V4/YMH_GEO_ENGINE_V4.zip"
+          cp YMH_GEO_ENGINE_V4/android/app/build/outputs/apk/debug/app-debug.apk \
+            "$stage/YMH_GEO_ENGINE_V4/android/app-debug.apk"
+          cd "$stage"
+          zip -qr "${RUNNER_TEMP}/YemenMapsHafeedh-Android-v4.1.0.zip" \
+            YMH_GEO_ENGINE_V4 \
+            -x '*/build/*' '*/.gradle/*' '*/__pycache__/*' \
+               '*/YMH_GEO_ENGINE_V4.zip' \
+               '*/resources/alpinequest_reference/AlpineQuest_Complete_Extraction.zip'
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: yemen-maps-hafeedh-debug-apk
-          path: YMH_GEO_ENGINE_V4/android/app/build/outputs/apk/debug/app-debug.apk
+          name: yemen-maps-hafeedh-android-v4.1.0
+          path: |
+            YMH_GEO_ENGINE_V4/android/app/build/outputs/apk/debug/app-debug.apk
+            ${{ runner.temp }}/YemenMapsHafeedh-Android-v4.1.0.zip
           if-no-files-found: error
           retention-days: 30
 
@@ -57,11 +91,13 @@ jobs:
         if: github.event_name == 'push' || inputs.publish_release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: android-v4.0.0
-          name: Yemen Maps Hafeedh Android v4.0.0
+          tag_name: android-v4.1.0
+          name: Yemen Maps Hafeedh Android v4.1.0
           body: |
-            Android debug APK for direct installation.
+            Arabic RTL offline-first Android map application.
 
-            On Android, download `app-debug.apk`, allow installation from this source when prompted, and install it.
-          files: YMH_GEO_ENGINE_V4/android/app/build/outputs/apk/debug/app-debug.apk
+            Download the APK for installation, or the ZIP for the complete Android project, Kotlin source, Gradle wrapper, and the same APK.
+          files: |
+            YMH_GEO_ENGINE_V4/android/app/build/outputs/apk/debug/app-debug.apk
+            ${{ runner.temp }}/YemenMapsHafeedh-Android-v4.1.0.zip
           make_latest: true

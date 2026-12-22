@@ -2911,6 +2911,12 @@
                     <button class="modal-close-x" id="closeMapLayersGridModal">&times;</button>
                 </div>
                 <div class="dropdown-group">
+                    <label>خرائط MBTiles المحفوظة على الهاتف</label>
+                    <div id="ymhImportedMaps" class="ymh-imported-maps" aria-live="polite">
+                        <div class="ymh-muted">جارٍ قراءة الخرائط المحفوظة...</div>
+                    </div>
+                </div>
+                <div class="dropdown-group">
                     <label>شبكات الإحداثيات والكنتور على الخريطة</label>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
                         <button class="dropdown-btn" id="btnToggleMgrsGrid" style="flex:1;">تبديل شبكة MGRS / UTM بالكيلومتر</button>
@@ -3447,7 +3453,7 @@
                 })),
                 trackPoints: fieldTrackPoints,
                 areas: fieldAreas.map(a => ({
-                    id: a.id || ('area_' + Math.random().toString(36).slice(2, 8)),
+                    id: a.id || (a.id = 'area_' + Math.random().toString(36).slice(2, 8)),
                     name: a.name || (a.type === 'circle' ? 'دائرة مدى' : 'مضلع مساحي'),
                     type: a.type,
                     center: a.center,
@@ -3464,6 +3470,7 @@
         async function persistFullAppStateToPhoneDB() {
             if (!artilleryMap) return;
             const stateObj = collectSerializableAppState();
+            if (window.YMHRecordUndo) window.YMHRecordUndo(stateObj);
             try {
                 localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(stateObj));
             } catch (e) {}
@@ -3477,10 +3484,10 @@
             }
         }
 
-        async function loadFullAppStateFromPhoneDB() {
-            let stateObj = null;
+        async function loadFullAppStateFromPhoneDB(overrideStateObj = null) {
+            let stateObj = overrideStateObj;
             const db = await openPhoneDatabase();
-            if (db) {
+            if (!stateObj && db) {
                 try {
                     stateObj = await new Promise((resolve) => {
                         const tx = db.transaction(STORE_STATE, 'readonly');
@@ -3510,8 +3517,13 @@
             }
 
             if (stateObj.activeLayerKey) {
-                const lBtn = document.querySelector(`#mapLayersControl .layer-btn[data-layer="${stateObj.activeLayerKey}"]`);
-                if (lBtn) lBtn.click();
+                if (typeof stateObj.activeLayerKey === 'string' &&
+                    stateObj.activeLayerKey.startsWith('native:') && window.YMHAddNativeMBTiles) {
+                    window.YMHAddNativeMBTiles(stateObj.activeLayerKey.slice(7));
+                } else {
+                    const lBtn = document.querySelector(`#mapLayersControl .layer-btn[data-layer="${stateObj.activeLayerKey}"]`);
+                    if (lBtn) lBtn.click();
+                }
             }
 
             if (Array.isArray(stateObj.center) && stateObj.center.length === 2) {
@@ -3528,10 +3540,19 @@
             }
 
             if (Array.isArray(stateObj.waypoints)) {
+                fieldWaypoints.forEach(wp => {
+                    if (wp.marker && artilleryMap.hasLayer(wp.marker)) artilleryMap.removeLayer(wp.marker);
+                });
+                fieldWaypoints = [];
                 stateObj.waypoints.forEach(wp => addWaypointObjectToMap(wp, false));
                 renderWaypointsList();
             }
 
+            if (fieldTrackPolyline && artilleryMap.hasLayer(fieldTrackPolyline)) {
+                artilleryMap.removeLayer(fieldTrackPolyline);
+            }
+            fieldTrackPolyline = null;
+            fieldTrackPoints = [];
             if (Array.isArray(stateObj.trackPoints) && stateObj.trackPoints.length >= 2) {
                 fieldTrackPoints = stateObj.trackPoints;
                 if (fieldTrackPolyline && artilleryMap.hasLayer(fieldTrackPolyline)) {
@@ -3542,6 +3563,9 @@
             }
 
             if (Array.isArray(stateObj.areas)) {
+                fieldAreas.forEach(area => {
+                    if (area.layer && artilleryMap.hasLayer(area.layer)) artilleryMap.removeLayer(area.layer);
+                });
                 fieldAreas = [];
                 stateObj.areas.forEach(a => addAreaObjectToMap(a, false));
                 renderAreasList();
@@ -6378,8 +6402,10 @@
                 if (mainSystem) mainSystem.style.display = 'block';
                 initMap();
                 loadFullAppStateFromPhoneDB().then((loaded) => {
+                    if (window.YMHMarkUndoBaseline) window.YMHMarkUndoBaseline();
                     showStatusMessage(`مرحباً ${currentUserName} — تم تفعيل GPS ونظام الخرائط المدفعية`, 4500);
                     if (!loaded && artilleryMap) updateCoordinateDisplay(artilleryMap.getCenter());
+                    if (window.YMHRestoreNativeMaps) window.YMHRestoreNativeMaps();
                 });
                 scheduleDevCreditsAutoHide(DEV_CREDITS_DURATION_MS);
             }
@@ -6521,6 +6547,7 @@
                     if (currentLayer && artilleryMap.hasLayer(currentLayer)) {
                         artilleryMap.removeLayer(currentLayer);
                     }
+                    window.YMHActiveNativeMapId = null;
                     atakActiveBase = null;
                     currentLayer = createCustomTileLayer(key).addTo(artilleryMap);
                     activeLayerLabel = btn.textContent.trim();
@@ -7204,6 +7231,45 @@
 (() => {
   'use strict';
   window.YMHNativeMapLayers = window.YMHNativeMapLayers || new Map();
+  window.YMHImportedMaps = [];
+  window.YMHActiveNativeMapId = null;
+
+  function readImportedMaps() {
+    if (!window.AndroidMbtiles) return [];
+    try {
+      const value = JSON.parse(window.AndroidMbtiles.getImportedMapsJson());
+      return Array.isArray(value) ? value : [];
+    } catch (error) {
+      console.error('تعذر قراءة قائمة الخرائط المحلية', error);
+      return [];
+    }
+  }
+
+  function renderImportedMaps() {
+    const host = document.getElementById('ymhImportedMaps');
+    if (!host) return;
+    host.replaceChildren();
+    if (!window.YMHImportedMaps.length) {
+      const empty = document.createElement('div');
+      empty.className = 'ymh-muted';
+      empty.textContent = 'لا توجد خرائط MBTiles مستوردة بعد. استخدم زر مكتبة الخرائط لاختيار ملف.';
+      host.append(empty);
+      return;
+    }
+    window.YMHImportedMaps.slice().reverse().forEach((metadata) => {
+      const row = document.createElement('div');
+      row.className = 'ymh-map-choice';
+      const title = document.createElement('span');
+      title.textContent = `${metadata.name} · ${metadata.format} · ${metadata.tileCount} بلاطة`;
+      const activate = document.createElement('button');
+      activate.type = 'button';
+      activate.textContent = 'تفعيل';
+      activate.addEventListener('click', () => window.YMHAddNativeMBTiles(metadata.id));
+      row.append(title, activate);
+      host.append(row);
+    });
+  }
+
   window.YMHAddNativeMBTiles = function(assetId) {
     if (!window.L || !window.YMHNativeMBTiles) return false;
     const map = typeof artilleryMap !== 'undefined' ? artilleryMap : null;
@@ -7211,24 +7277,64 @@
       window.setTimeout(() => window.YMHAddNativeMBTiles(assetId), 250);
       return true;
     }
-    if (!window.YMHNativeMapLayers.has(assetId)) {
-      const layer = window.L.gridLayer.nativeMBTiles(assetId, {
+    const bridge = window.AndroidMbtiles;
+    if (!bridge) return false;
+    const metadata = JSON.parse(bridge.getMapMetadataJson(assetId));
+    if (metadata.error) {
+      showNotification(metadata.error, 'error');
+      return false;
+    }
+    for (const [id, layer] of window.YMHNativeMapLayers) {
+      if (map.hasLayer(layer)) map.removeLayer(layer);
+      if (id !== assetId) window.YMHNativeMapLayers.delete(id);
+    }
+    if (currentLayer && map.hasLayer(currentLayer)) map.removeLayer(currentLayer);
+    let layer = window.YMHNativeMapLayers.get(assetId);
+    if (!layer) {
+      layer = window.L.gridLayer.nativeMBTiles(assetId, {
         tileSize: 256,
-        maxNativeZoom: 22
+        minNativeZoom: metadata.minZoom || 0,
+        maxNativeZoom: metadata.maxZoom || 22
       });
-      layer.addTo(map);
+      layer._layerCacheKey = 'native:' + assetId;
       window.YMHNativeMapLayers.set(assetId, layer);
     }
+    layer.addTo(map);
+    currentLayer = layer;
+    activeLayerLabel = metadata.name || 'خريطة محلية';
+    window.YMHActiveNativeMapId = assetId;
+    if (Array.isArray(metadata.center) && metadata.center.length === 2) {
+      map.setView(metadata.center, metadata.centerZoom || Math.max(map.getZoom(), 12));
+    } else if (metadata.bounds && metadata.bounds !== 'null') {
+      const bounds = String(metadata.bounds).split(',').map(Number);
+      if (bounds.length === 4 && bounds.every(Number.isFinite)) {
+        map.fitBounds([[bounds[1], bounds[0]], [bounds[3], bounds[2]]]);
+      }
+    }
+    document.querySelectorAll('#mapLayersControl .layer-btn').forEach(button => button.classList.remove('active'));
+    updateCoordinateDisplay(map.getCenter());
+    persistFullAppStateToPhoneDB();
+    showNotification('تم تفعيل الخريطة المحلية؛ البلاطات تُقرأ من ذاكرة الهاتف.', 'success');
     return true;
+  };
+  window.YMHRefreshNativeMaps = function() {
+    window.YMHImportedMaps = readImportedMaps();
+    renderImportedMaps();
+    return window.YMHImportedMaps;
+  };
+  window.YMHRestoreNativeMaps = function() {
+    const maps = window.YMHRefreshNativeMaps();
+    if (!maps.length) return false;
+    if (typeof artilleryMap === 'undefined' || !artilleryMap) return false;
+    const savedLayer = typeof collectSerializableAppState === 'function'
+      ? collectSerializableAppState().activeLayerKey
+      : '';
+    const savedId = savedLayer.startsWith('native:') ? savedLayer.slice(7) : null;
+    const lastMap = maps[maps.length - 1];
+    return window.YMHAddNativeMBTiles(savedId || lastMap.id);
   };
   window.YMHNativeMBTiles.addToMap = window.YMHAddNativeMBTiles;
 
-  const libraryButton = document.getElementById('ymhOpenLibrary');
-  libraryButton?.addEventListener('click', function() {
-    if (window.AndroidMbtiles) {
-      window.AndroidMbtiles.openMbtilesPicker();
-    }
-  });
 })();
 </script>
 
@@ -7243,6 +7349,19 @@
  <button type="button" id="ymhZoomIn" aria-label="تكبير">+</button>
  <button type="button" id="ymhZoomOut" aria-label="تصغير">−</button>
 </div>
+<div id="ymhMapTools" dir="rtl" aria-label="أدوات الخريطة">
+ <button type="button" id="ymhUndo" title="تراجع عن آخر تعديل محفوظ" aria-label="تراجع" disabled>↶</button>
+ <button type="button" id="ymhAssistantToggle" title="استعلام محلي عن الخريطة" aria-label="اسأل الخريطة">؟</button>
+</div>
+<section id="ymhAssistant" dir="rtl" aria-label="مساعد الخريطة" hidden>
+ <header><strong>مساعد الخريطة المحلي</strong><button type="button" id="ymhAssistantClose" aria-label="إغلاق">×</button></header>
+ <div id="ymhAssistantNotice">يبحث دون إنترنت في النقاط المحفوظة وخصائص بلاطات المتجهات المستوردة. لا يرسل بياناتك إلى خادم.</div>
+ <div id="ymhAssistantMessages" role="log" aria-live="polite"></div>
+ <form id="ymhAssistantForm">
+  <input id="ymhAssistantInput" type="text" autocomplete="off" placeholder="اسأل عن موقع أو نقطة محفوظة..." aria-label="اكتب استعلامك">
+  <button type="submit">بحث</button>
+ </form>
+</section>
 <style id="ymh-layout-v4">
 /* V4: compact, non-overlapping controls; one visible entry point per main feature. */
 #mapTopFunctionsBar{display:none!important}
@@ -7254,6 +7373,23 @@
 #ymhTopToolbar button:nth-child(3){border-color:#94a3b8;color:#f1f5f9}
 #ymhZoomControls{position:fixed;left:max(8px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:11990;display:flex;flex-direction:column;gap:4px;padding:3px;background:rgba(13,25,39,.72);border:1px solid #64748b66;border-radius:10px;backdrop-filter:blur(7px)}
 #ymhZoomControls button{width:34px;height:34px;min-width:34px;padding:0;border:1px solid #64748b;background:#263746;color:#fff;border-radius:8px;font:600 21px/1 system-ui,sans-serif;box-shadow:none}
+#ymhMapTools{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(15px,env(safe-area-inset-bottom));z-index:11990;display:flex;gap:6px}
+#ymhMapTools button{width:36px;height:36px;border:1px solid #64748b;border-radius:10px;background:rgba(13,25,39,.88);color:#fff;font:600 19px/1 system-ui,sans-serif;box-shadow:0 3px 12px #0006}
+#ymhMapTools button:disabled{opacity:.45}
+#ymhAssistant{position:fixed;right:8px;bottom:58px;z-index:12020;width:min(360px,calc(100vw - 20px));max-height:min(56dvh,430px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #64748b;border-radius:12px;background:#0f1b2df5;color:#e6eef8;box-shadow:0 8px 26px #0009;font:13px/1.5 system-ui,sans-serif}
+#ymhAssistant[hidden]{display:none}
+#ymhAssistant header{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:#1e3348}
+#ymhAssistant header button{border:0;background:transparent;color:#fff;font-size:22px}
+#ymhAssistantNotice{padding:7px 10px;color:#b8c6d6;font-size:11px;border-bottom:1px solid #33475e}
+#ymhAssistantMessages{min-height:48px;overflow:auto;padding:8px 10px;white-space:pre-wrap}
+#ymhAssistantMessages .ymh-answer{padding:7px 8px;margin:4px 0;border-radius:8px;background:#17283a}
+#ymhAssistantForm{display:flex;gap:5px;padding:7px;border-top:1px solid #33475e}
+#ymhAssistantForm input{min-width:0;flex:1;padding:8px;border:1px solid #64748b;border-radius:7px;background:#0b1422;color:#fff}
+#ymhAssistantForm button{padding:6px 10px;border:0;border-radius:7px;background:#10b981;color:#071521;font-weight:700}
+.ymh-imported-maps{display:grid;gap:6px}
+.ymh-map-choice{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px;border:1px solid #475569;border-radius:8px;color:#e2e8f0;background:#17283a}
+.ymh-map-choice button{padding:6px 9px;border:0;border-radius:6px;background:#0f766e;color:white}
+.ymh-muted{color:#94a3b8;font-size:12px}
 .aq-right-rail{top:58px!important;right:8px!important;gap:5px!important;padding:3px!important;background:rgba(13,25,39,.66);border:1px solid #64748b55;border-radius:11px;backdrop-filter:blur(7px)}
 .aq-rail-btn{width:34px!important;height:34px!important;min-width:34px!important;border-radius:9px!important;font-size:13px!important;box-shadow:none!important}
 #aqRailLayersBtn,#aqRailBallisticsBtn{display:none!important}
@@ -7271,6 +7407,7 @@
 }
 @media(orientation:landscape) and (max-height:500px){#ymhTopToolbar{top:4px} .aq-right-rail{top:48px!important} #ymhZoomControls{top:54%}}
 </style>
+<script src="js/local-map-assistant.js"></script>
 <script id="ymh-layout-v4-js">
 (()=>{'use strict';
  const byId=id=>document.getElementById(id);
@@ -7303,6 +7440,123 @@
  byId('ymhOpenSettings')?.addEventListener('click',()=>{const m=byId('settingsModal');if(m){m.style.display='flex';m.removeAttribute('hidden');}});
  byId('ymhZoomIn')?.addEventListener('click',()=>getMap()?.zoomIn?.());
  byId('ymhZoomOut')?.addEventListener('click',()=>getMap()?.zoomOut?.());
+ byId('ymhOpenLayers')?.addEventListener('click',()=>window.YMHRefreshNativeMaps?.());
+
+ const undoButton=byId('ymhUndo');
+ const undoHistory=[];
+ let lastSnapshot=null;
+ const updateUndoButton=()=>{if(undoButton)undoButton.disabled=undoHistory.length===0;};
+ window.YMHMarkUndoBaseline=(clearHistory=true)=>{
+   try{
+     if(typeof collectSerializableAppState!=='function')return;
+     lastSnapshot=window.YMHLocalMapAssistant.serializeState(collectSerializableAppState());
+     if(clearHistory)undoHistory.length=0;
+     updateUndoButton();
+   }catch(error){console.error('تعذر تجهيز سجل التراجع',error);}
+ };
+ window.YMHRecordUndo=(state)=>{
+   if(window.YMHRestoringUndo||!state)return;
+   try{
+     const next=window.YMHLocalMapAssistant.serializeState(state);
+     if(lastSnapshot&&next!==lastSnapshot){
+       undoHistory.push(JSON.parse(lastSnapshot));
+       if(undoHistory.length>30)undoHistory.shift();
+     }
+     lastSnapshot=next;
+     updateUndoButton();
+   }catch(error){console.error('تعذر حفظ خطوة التراجع',error);}
+ };
+ undoButton?.addEventListener('click',async()=>{
+   if(!undoHistory.length)return;
+   const snapshot=undoHistory.pop();
+   window.YMHRestoringUndo=true;
+   undoButton.disabled=true;
+   try{
+     const restored=await loadFullAppStateFromPhoneDB(snapshot);
+     if(!restored)throw new Error('تعذر استعادة الحالة السابقة');
+     await persistFullAppStateToPhoneDB();
+     lastSnapshot=window.YMHLocalMapAssistant.serializeState(snapshot);
+     showNotification('تم التراجع عن آخر تعديل محفوظ', 'success');
+   }catch(error){
+     console.error('Undo failed',error);
+     showNotification('تعذر تنفيذ التراجع: '+error.message,'error');
+   }finally{
+     window.YMHRestoringUndo=false;
+     updateUndoButton();
+   }
+ });
+
+ const assistantPanel=byId('ymhAssistant');
+ const assistantMessages=byId('ymhAssistantMessages');
+ const assistantInput=byId('ymhAssistantInput');
+ const assistant=window.YMHLocalMapAssistant.createAssistant({
+   decoder:window.YMHShortbread,
+   getMap:()=>getMap(),
+   getBridge:()=>window.AndroidMbtiles||null,
+   getActiveMapId:()=>window.YMHActiveNativeMapId,
+   getImportedMaps:()=>window.YMHImportedMaps||[],
+   getActiveMapFormat:()=>{
+     const id=window.YMHActiveNativeMapId;
+     return id&&window.AndroidMbtiles?window.AndroidMbtiles.getTileFormat(id):'';
+   },
+   getSavedItems:()=>{
+     const result=[];
+     (typeof fieldWaypoints!=='undefined'?fieldWaypoints:[]).forEach(item=>result.push({
+       name:item.name,folder:item.folder,coordinate:[item.lat,item.lng]
+     }));
+     (typeof customPoints!=='undefined'?customPoints:[]).forEach(item=>result.push({
+       name:item.name,coordinate:[item.lat,item.lng]
+     }));
+     (typeof fieldAreas!=='undefined'?fieldAreas:[]).forEach(item=>{
+       const coordinate=Array.isArray(item.center)?item.center:
+         (Array.isArray(item.points)&&item.points.length?item.points[0]:null);
+       result.push({name:item.name||'منطقة محفوظة',coordinate});
+     });
+     return result;
+   }
+ });
+ const addAssistantMessage=(text,kind)=>{
+   if(!assistantMessages)return;
+   const message=document.createElement('div');
+   message.className='ymh-answer '+(kind||'');
+   message.textContent=text;
+   assistantMessages.append(message);
+   assistantMessages.scrollTop=assistantMessages.scrollHeight;
+ };
+ byId('ymhAssistantToggle')?.addEventListener('click',()=>{
+   if(!assistantPanel)return;
+   assistantPanel.hidden=!assistantPanel.hidden;
+   if(!assistantPanel.hidden)assistantInput?.focus();
+ });
+ byId('ymhAssistantClose')?.addEventListener('click',()=>{if(assistantPanel)assistantPanel.hidden=true;});
+ byId('ymhAssistantForm')?.addEventListener('submit',async event=>{
+   event.preventDefault();
+   const query=assistantInput?.value.trim();
+   if(!query)return;
+   addAssistantMessage('أنت: '+query,'ymh-user-question');
+   assistantInput.value='';
+   addAssistantMessage('جارٍ البحث محلياً…','ymh-pending');
+   const pending=assistantMessages?.lastElementChild;
+   try{
+     const answer=await assistant.ask(query);
+     pending?.remove();
+     addAssistantMessage(answer.text,'ymh-local-answer');
+   }catch(error){
+     pending?.remove();
+     console.error('Local map query failed',error);
+     addAssistantMessage('تعذر البحث في بيانات الخريطة: '+error.message,'ymh-error');
+   }
+ });
+})();
+</script>
+<script id="ymh-final-controls-js">
+(()=>{'use strict';
+ const byId=id=>document.getElementById(id);
+ const openLibrary=()=>{
+   if(window.AndroidMbtiles)window.AndroidMbtiles.openMbtilesPicker();
+   else byId('aqWebBridge')?.classList.add('open');
+ };
+ byId('ymhOpenLibrary')?.addEventListener('click',openLibrary);
 })();
 </script>
 

@@ -4,7 +4,10 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.database.Cursor
+import android.net.Uri
 import android.os.Bundle
+import android.provider.OpenableColumns
 import android.webkit.ConsoleMessage
 import android.webkit.GeolocationPermissions
 import android.webkit.WebChromeClient
@@ -14,6 +17,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -33,6 +37,7 @@ class MainActivity : AppCompatActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        window.decorView.layoutDirection = View.LAYOUT_DIRECTION_RTL
         webView = WebView(this)
         setContentView(webView)
 
@@ -52,6 +57,11 @@ class MainActivity : AppCompatActivity() {
             mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
         }
         webView.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView, url: String) {
+                super.onPageFinished(view, url)
+                view.evaluateJavascript("window.YMHRestoreNativeMaps && window.YMHRestoreNativeMaps()", null)
+            }
+
             override fun shouldInterceptRequest(
                 view: WebView,
                 request: WebResourceRequest
@@ -91,15 +101,17 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, "لم يتم اختيار ملف", Toast.LENGTH_SHORT).show()
             return
         }
+        val displayName = queryDisplayName(uri)
         val assetId = "yemen_" + System.currentTimeMillis().toString()
         importExecutor.execute {
             try {
-                val imported = mbtilesBridge.importFromUri(uri, assetId)
+                val imported = mbtilesBridge.importFromUri(uri, assetId, displayName)
                 runOnUiThread {
                     webView.evaluateJavascript(
                         "window.YMHAddNativeMBTiles && window.YMHAddNativeMBTiles('$assetId')",
                         null
                     )
+                    webView.evaluateJavascript("window.YMHRefreshNativeMaps && window.YMHRefreshNativeMaps()", null)
                     Toast.makeText(this, "تم استيراد: ${imported.name}", Toast.LENGTH_LONG).show()
                 }
             } catch (error: Exception) {
@@ -121,6 +133,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         importExecutor.shutdown()
+        if (this::mbtilesBridge.isInitialized) mbtilesBridge.close()
         if (this::webView.isInitialized) webView.destroy()
         super.onDestroy()
     }
@@ -152,6 +165,23 @@ class MainActivity : AppCompatActivity() {
             ActivityCompat.requestPermissions(this, missing, REQUEST_LOCATION)
         } else {
             webView.evaluateJavascript("window.YMHLocationPermission = true;", null)
+        }
+    }
+
+    private fun queryDisplayName(uri: Uri): String {
+        var cursor: Cursor? = null
+        return try {
+            cursor = contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+            if (cursor != null && cursor.moveToFirst()) {
+                cursor.getString(cursor.getColumnIndexOrThrow(OpenableColumns.DISPLAY_NAME))
+            } else {
+                "خريطة MBTiles"
+            }
+        } catch (error: Exception) {
+            android.util.Log.w("YMHMaps", "Unable to read selected map name", error)
+            "خريطة MBTiles"
+        } finally {
+            cursor?.close()
         }
     }
 }

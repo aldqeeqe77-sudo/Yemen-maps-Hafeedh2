@@ -1,23 +1,25 @@
 # Yemen Maps Hafeedh
 
-مشروع خرائط مدني وبحري يحتوي على محرك HTML وعميل Android تجريبي.
+مشروع خرائط مدني يحتوي على واجهة عربية RTL وعميل Android مع خرائط MBTiles محلية.
 
 ## Android
 
-مشروع Android Studio موجود داخل:
+مشروع Android Studio ومصدر Kotlin موجودان داخل:
 
 ```text
 YMH_GEO_ENGINE_V4/android/
 ```
 
-افتح المجلد `android` في Android Studio، ثم نفّذ تشغيل التطبيق على جهاز أو محاكٍ. زر مكتبة الخرائط يفتح منتقي SAF لاختيار ملف `.mbtiles`، ثم يُنقل الملف إلى التخزين الخاص بالتطبيق ويُضاف إلى الخريطة عبر جسر SQLite الأصلي.
+زر مكتبة الخرائط يفتح منتقي ملفات Android لاختيار `.mbtiles`. يُتحقق من بنية SQLite، ثم يُحفظ الملف في مساحة التطبيق الخاصة وتُقرأ البلاطات مباشرة دون اتصال.
 
 ```bash
 cd YMH_GEO_ENGINE_V4/android
-gradle --no-daemon assembleDebug
+./gradlew assembleDebug
 ```
 
-يتطلب البناء Android SDK 35 وJDK 17.
+يتطلب البناء Android SDK 35 وJDK 17. يتضمن التطبيق مساعد بحث محلياً للنقاط المحفوظة وخصائص البلاطات المتجهة؛ بلاطات Raster لا تحمل عادةً بيانات نصية قابلة للبحث. زر التراجع يستعيد حتى 30 حالة محفوظة.
+
+الأيقونة تستخدم صورة البوصلة المرفقة.
 
 ## التحقق
 
@@ -25,6 +27,7 @@ gradle --no-daemon assembleDebug
 cd YMH_GEO_ENGINE_V4
 python -m unittest discover -s tests -v
 node tests/test_shortbread.js
+node tests/test_local_map_assistant.js
 node --check engine/shortbread-gridlayer.js
 node --check engine/mbtiles-android-layer.js
 ```

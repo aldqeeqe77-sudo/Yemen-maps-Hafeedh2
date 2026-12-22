@@ -7,7 +7,9 @@
     <application
         android:allowBackup="true"
         android:hardwareAccelerated="true"
-        android:label="Yemen Maps Hafeedh"
+        android:icon="@drawable/launcher_compass"
+        android:roundIcon="@drawable/launcher_compass"
+        android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.YMHMaps"
         android:usesCleartextTraffic="true">
@@ -15,7 +17,8 @@
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="true"
-            android:screenOrientation="fullSensor">
+            android:screenOrientation="fullSensor"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
