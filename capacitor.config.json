@@ -1,0 +1,16 @@
+{
+  "appId": "com.yemenmaps.hafeedh",
+  "appName": "خرائط اليمن — حفيظ",
+  "webDir": "app/src/main/assets/www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#0B1422"
+  },
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  }
+}
